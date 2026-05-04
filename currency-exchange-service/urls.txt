@@ -1,0 +1,48 @@
+Currency Exchange Service
+http://localhost:8000/currency-exchange/from/USD/to/INR
+
+Currency Conversion Service
+http://localhost:8100/currency-conversion/from/USD/to/INR/quantity/10
+http://localhost:8100/currency-conversion-feign/from/USD/to/INR/quantity/10
+
+Eureka
+http://localhost:8761/
+
+API-Gateway
+http://localhost:8765/CURRENCY-EXCHANGE/currency-exchange/from/USD/to/INR
+http://localhost:8765/currency-exchange/currency-exchange/from/USD/to/INR
+
+http://localhost:8765/CURRENCY-CONVERSION/currency-conversion/from/USD/to/INR/quantity/10
+http://localhost:8765/CURRENCY-CONVERSION/currency-conversion-feign/from/USD/to/INR/quantity/10
+
+**** Custom Routes
+http://localhost:8765/currency-exchange/from/USD/to/INR
+http://localhost:8765/currency-conversion/from/USD/to/INR/quantity/10
+http://localhost:8765/currency-conversion-feign/from/USD/to/INR/quantity/10
+http://localhost:8765/currency-conversion-new/from/USD/to/INR/quantity/10
+
+To see if routes are actually loaded
+http://localhost:8765/actuator/gateway/routes -> for this we have to enable below
+
+# Enable the gateway actuator endpoint
+management.endpoint.gateway.enabled=true
+# Expose the gateway endpoint over HTTP (along with health)
+management.endpoints.web.exposure.include=health,gateway
+
+
+# Use the IP address as the hostname to ensure the gateway doesn't get a name it can't resolve
+eureka.instance.prefer-ip-address=true
+
+#To see Routes count and list of routes
+http://localhost:8765/actuator/gateway/routes -> to see routes
+http://localhost:8765/actuator/metrics/spring.cloud.gateway.routes.count
+
+**** The logs New routes count: 0 combined with WeightCalculatorWebFilter confirm that
+**** the Gateway infrastructure is running perfectly, but it is ignoring your YAML configuration entirely.
+
+
+# Set the hostname to the client's IP address
+eureka.instance.hostname=${spring.cloud.client.ip-address}
+
+# Explicitly set the instance ID to include the IP for uniqueness
+eureka.instance.instance-id=${spring.application.name}:${spring.cloud.client.ip-address}:${server.port}
